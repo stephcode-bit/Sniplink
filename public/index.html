@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sniplink — URL Shortener</title>
+  <meta name="description" content="Shorten long URLs into clean short links with custom codes. Fast redirects, powered by a serverless backend." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </span>
+        <span class="brand-name">Snip<span class="brand-accent">link</span></span>
+      </div>
+    </header>
+
+    <main class="hero">
+      <h1 class="headline">Shorten your links in one click</h1>
+      <p class="subhead">Paste a long URL and get a clean short link with a real short code — stored on a serverless backend and redirected instantly.</p>
+
+      <section class="card" aria-label="URL shortener">
+        <form id="shorten-form" autocomplete="off">
+          <label for="long-url" class="field-label">Long URL</label>
+          <input
+            id="long-url"
+            name="long-url"
+            type="url"
+            inputmode="url"
+            placeholder="https://osweb-seven.vercel.app/"
+            required
+          />
+
+          <label for="alias" class="field-label" style="margin-top:14px;">Custom alias <span class="optional">(optional)</span></label>
+          <input
+            id="alias"
+            name="alias"
+            type="text"
+            placeholder="e.g. osweb"
+            pattern="[a-zA-Z0-9_-]{3,32}"
+            title="3–32 letters, numbers, - or _"
+          />
+
+          <button type="submit" class="btn-primary" id="submit-btn">Shorten</button>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+
+        <div id="result" class="result" hidden>
+          <p class="result-label">Your short link</p>
+          <div class="result-row">
+            <a id="short-link" class="short-link" href="#" target="_blank" rel="noopener"></a>
+            <button id="copy-btn" type="button" class="btn-copy" aria-label="Copy short link">Copy</button>
+          </div>
+          <p class="result-hint">Share this link — it redirects to your full URL when clicked.</p>
+        </div>
+      </section>
+
+      <ul class="features">
+        <li><span class="feature-dot"></span>Real short codes</li>
+        <li><span class="feature-dot"></span>Custom aliases</li>
+        <li><span class="feature-dot"></span>Instant redirect</li>
+      </ul>
+    </main>
+
+    <footer class="site-footer">
+      <p>Node.js serverless functions + Upstash Redis · Deployed on Vercel</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

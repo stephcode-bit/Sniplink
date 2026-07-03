@@ -1,0 +1,9 @@
+{
+  "name": "sniplink-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A URL shortener with real short codes, built with Node.js serverless functions and Upstash Redis on Vercel.",
+  "dependencies": {
+    "@upstash/redis": "^1.34.3"
+  }
+}
